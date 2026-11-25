@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Task Management</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i data-lucide="layers"></i></div>
+      <span>TaskFlow<span class="brand-dot">.</span></span>
+      <button class="close-sidebar" id="closeSidebar"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="workspace">
+      <div class="workspace-avatar">T</div>
+      <div>
+        <strong>My Workspace</strong>
+        <small>Personal account</small>
+      </div>
+      <i data-lucide="chevrons-up-down"></i>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="navigation">
+      <button class="nav-item active" data-view="dashboard">
+        <i data-lucide="layout-dashboard"></i> Dashboard
+      </button>
+      <button class="nav-item" data-view="all">
+        <i data-lucide="list-todo"></i> All Tasks
+        <span class="nav-count" id="sidebarTotal">0</span>
+      </button>
+      <button class="nav-item" data-view="today">
+        <i data-lucide="calendar-days"></i> Today
+      </button>
+      <button class="nav-item" data-view="upcoming">
+        <i data-lucide="calendar-clock"></i> Upcoming
+      </button>
+      <button class="nav-item" data-view="completed">
+        <i data-lucide="check-circle-2"></i> Completed
+      </button>
+    </nav>
+
+    <div class="nav-label">PREFERENCES</div>
+    <nav class="navigation">
+      <button class="nav-item" data-view="high">
+        <i data-lucide="flag"></i> High Priority
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <div class="help-icon"><i data-lucide="sparkles"></i></div>
+        <strong>Stay productive!</strong>
+        <p>Small steps every day lead to big results.</p>
+      </div>
+      <div class="profile">
+        <div class="profile-avatar">U</div>
+        <div class="profile-info">
+          <strong>My Account</strong>
+          <small>Personal workspace</small>
+        </div>
+        <i data-lucide="more-horizontal"></i>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-button menu-toggle" id="menuToggle"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb">Dashboard</strong></div>
+      </div>
+      <div class="top-actions">
+        <div class="date-display"><i data-lucide="calendar"></i><span id="currentDate"></span></div>
+        <button class="icon-button" id="topAdd" title="Add task"><i data-lucide="plus"></i></button>
+        <div class="top-avatar">U</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <section class="welcome-section">
+        <div>
+          <span class="eyebrow">YOUR PERSONAL WORKSPACE</span>
+          <h1 id="pageTitle">Good day! 👋</h1>
+          <p>Here's what's happening with your tasks today.</p>
+        </div>
+        <button class="primary-button" id="addTaskBtn">
+          <i data-lucide="plus"></i> Create New Task
+        </button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Total Tasks</span>
+            <div class="stat-icon purple"><i data-lucide="layers"></i></div>
+          </div>
+          <h2 id="totalCount">0</h2>
+          <small>All your tasks</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Completed</span>
+            <div class="stat-icon green"><i data-lucide="check-circle-2"></i></div>
+          </div>
+          <h2 id="completedCount">0</h2>
+          <small>Tasks finished</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Pending</span>
+            <div class="stat-icon orange"><i data-lucide="clock-3"></i></div>
+          </div>
+          <h2 id="pendingCount">0</h2>
+          <small>Tasks remaining</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>High Priority</span>
+            <div class="stat-icon red"><i data-lucide="flag"></i></div>
+          </div>
+          <h2 id="priorityCount">0</h2>
+          <small>Needs attention</small>
+        </article>
+      </section>
+
+      <section class="progress-card">
+        <div class="progress-heading">
+          <div>
+            <span class="eyebrow">YOUR PROGRESS</span>
+            <h3>Daily productivity</h3>
+          </div>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <p id="progressText">Start adding tasks to track your progress.</p>
+      </section>
+
+      <section class="tasks-panel">
+        <div class="panel-heading">
+          <div>
+            <h2 id="taskHeading">My Tasks</h2>
+            <p>Manage and organize your work</p>
+          </div>
+          <div class="task-tools">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="search" id="searchInput" placeholder="Search tasks...">
+            </div>
+            <select id="filterSelect">
+              <option value="all">All priorities</option>
+              <option value="High">High priority</option>
+              <option value="Medium">Medium priority</option>
+              <option value="Low">Low priority</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="task-tabs">
+          <button class="tab active" data-filter="all">All Tasks</button>
+          <button class="tab" data-filter="pending">Pending</button>
+          <button class="tab" data-filter="completed">Completed</button>
+        </div>
+
+        <div class="task-list" id="taskList">
+          <div class="empty-state">
+            <div class="empty-icon"><i data-lucide="clipboard-list"></i></div>
+            <h3>No tasks yet</h3>
+            <p>Create your first task and start organizing your day.</p>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <span id="taskSummary">Showing 0 tasks</span>
+          <span>TaskFlow Workspace</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 TaskFlow. Stay organized, stay productive.</span>
+        <span>Made for better workdays ✨</span>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="taskModal">
+  <div class="task-modal">
+    <div class="modal-heading">
+      <div>
+        <span class="eyebrow">TASK MANAGEMENT</span>
+        <h2 id="modalTitle">Create New Task</h2>
+      </div>
+      <button class="icon-button" id="closeModal"><i data-lucide="x"></i></button>
+    </div>
+
+    <form id="taskForm">
+      <label for="taskName">Task Name</label>
+      <input id="taskName" type="text" placeholder="What needs to be done?" required maxlength="100">
+
+      <label for="taskDescription">Description</label>
+      <textarea id="taskDescription" placeholder="Add some details..." rows="3"></textarea>
+
+      <div class="form-row">
+        <div>
+          <label for="taskPriority">Priority</label>
+          <select id="taskPriority">
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <div>
+          <label for="taskDate">Due Date</label>
+          <input id="taskDate" type="date">
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" id="cancelModal">Cancel</button>
+        <button type="submit" class="primary-button" id="saveTaskBtn">Create Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
